@@ -9,38 +9,74 @@ body{background:#000;color:#fff;font-family:Arial;padding:12px;text-align:center
 .box{background:#111;border:2px solid #f7931a;border-radius:15px;padding:14px;margin:10px auto;max-width:750px}
 button{background:#f7931a;color:#000;padding:12px;border:none;border-radius:10px;font-weight:bold;width:100%;font-size:15px}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid #f7931a;background:#111;color:#fff;text-align:center;font-size:16px;font-weight:bold;box-sizing:border-box}
+.ind{border:1px solid #333;border-radius:10px;padding:10px;margin:6px 0;text-align:left;font-size:13px}
 </style>
 </head>
 <body>
 <h2>₿ BITCOIN SIGNAL - GARI V5</h2>
-<p>Bollinger + AVG | BTC INDO M5 | JAM STRONG</p>
+<p>Bollinger + AVG + LSMA | BTC INDO M5 | JAM STRONG</p>
+
 <div class="box">
-<h3>📈 CHART BTC INDO - BTC M5</h3>
-<div id="tv_btc" style="height:420px;width:100%"></div>
+<h3>📈 CHART BTC - INDIKATOR UDAH NYALA</h3>
+<div id="tv_btc" style="height:480px;width:100%"></div>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-new TradingView.widget({"width":"100%","height":420,"symbol":"BINANCE:BTCUSDT","interval":"5","timezone":"Asia/Jakarta","theme":"dark","style":"1","locale":"id","container_id":"tv_btc"});
+new TradingView.widget({
+"width":"100%","height":480,
+"symbol":"BINANCE:BTCUSDT","interval":"5","timezone":"Asia/Jakarta","theme":"dark","style":"1","locale":"id","container_id":"tv_btc",
+"hide_side_toolbar":false,
+"studies":[
+  "BollingerBands@tv-basicstudies",
+  "Moving Average@tv-basicstudies",
+  "Moving Average Exponential@tv-basicstudies",
+  "Volume@tv-basicstudies"
+],
+"studies_overrides":{
+  "bollinger bands.median.color":"#FFD700",
+  "bollinger bands.upper.color":"#00ff88",
+  "bollinger bands.lower.color":"#ff4444",
+  "moving average.plot.color":"#FFD700",
+  "moving average exponential.plot.color":"#00aaff"
+}
+});
 </script>
+<p style="font-size:11px;color:#aaa;text-align:left">
+✅ <b>Kuning = AVG / MA 20 (Garis Tengah)</b><br>
+✅ <b>Hijau Atas + Merah Bawah = Bollinger</b><br>
+✅ <b>Biru = EMA / LSMA (Garis Trend)</b><br>
+Kalo di chart belum muncul, klik <b>Indikator / fx</b> di atas chart > cari <b>Bollinger Bands</b> + <b>Moving Average</b>
+</p>
 </div>
+
 <div class="box" style="border-color:#00ff88">
 <h3>⏰ AI JAM STRONG + ENTRY / SL / TP</h3>
 <p id="liveText" style="font-size:12px;color:#00ff88">● LIVE BTC: Menghubungkan...</p>
+<p id="sesiText" style="font-size:13px;font-weight:bold;color:gold"></p>
 <p style="font-size:12px;color:#aaa">Harga otomatis dari chart BTC atas:</p>
-<input id="hargaNow" type="number" value="92000">
+<input id="hargaNow" type="number" value="59200">
 <button onclick="analisaJam()" style="margin-top:10px">🔄 HITUNG ENTRY / SL / TP</button>
 <p id="jamStrongText" style="font-size:14px"></p>
 <div id="jamTable"></div>
 </div>
+
 <div class="box" style="text-align:left;font-size:13px">
-<b>RULE V5 WAJIB - BTC:</b><br>
-1. Pemanasan: Candle sentuh Bollinger lalu balik ke dalam<br>
-2. Sinyal Kedua: Balik ke AVG + Hammer / Shooting Star<br>
+<b>🔥 INDIKATOR SESI - BACA INI DULU:</b><br>
+<div class="ind">🌅 <b>07-10 ASIA:</b> PEMANASAN AJE - Jangan entry, market tipis</div>
+<div class="ind">🌤️ <b>10-13 ASIA-LONDON:</b> NETRAL - Tunggu London buka</div>
+<div class="ind" style="border-color:#00ff88">🔥 <b>14-17 LONDON:</b> STRONG NAIK - Cari BUY di AVG</div>
+<div class="ind">🌇 <b>17-19 LONDON-NY:</b> MEDIUM - Hati-hati, rawan false</div>
+<div class="ind" style="border-color:red">🔥 <b>19-22 NEW YORK:</b> STRONG TURUN - Cari SELL di AVG</div>
+<div class="ind">🌙 <b>22-00 NY LANJUT:</b> NETRAL - Jangan kejar</div>
+<div class="ind">🌙 <b>00-02 CLOSE:</b> REVERSAL - Sering balik arah</div>
+<b>RULE V5:</b> 1. Sentuh Bollinger lalu balik ke dalam = Pemanasan<br>
+2. Balik ke AVG + Hammer / Shooting Star = Sinyal Kedua<br>
 3. SL $1, TP $2. Cuma Pemanasan = JANGAN ENTRY!
 </div>
+
 <script>
 function analisaJam(){
   let harga = parseFloat(document.getElementById('hargaNow').value);
-  if(!harga || harga < 1000) harga = 92000;
+  if(!harga || harga < 1000) harga = 59200;
   function hitung(arah){
     if(arah=="BUY") return {entry:harga.toFixed(1), sl:(harga-1).toFixed(1), tp:(harga+2).toFixed(1)};
     if(arah=="SELL") return {entry:harga.toFixed(1), sl:(harga+1).toFixed(1), tp:(harga-2).toFixed(1)};
@@ -63,22 +99,28 @@ function analisaJam(){
   html += `<p style="font-size:11px;color:#aaa">Harga acuan Chart BTC INDO: $${harga.toFixed(2)} | SL $1 | TP $2</p>`;
   document.getElementById('jamTable').innerHTML = html;
   let jamNow = new Date().getHours();
-  let pesan = "";
-  if(jamNow>=14 && jamNow<17){ let h=hitung("BUY"); pesan=`🔥 SEKARANG LONDON! BUY $${h.entry} | SL $${h.sl} | TP $${h.tp}`; }
-  else if(jamNow>=19 && jamNow<22){ let h=hitung("SELL"); pesan=`🔥 SEKARANG NEW YORK! SELL $${h.entry} | SL $${h.sl} | TP $${h.tp}`; }
-  else if(jamNow>=7 && jamNow<10) pesan=`⚠️ SEKARANG ASIA (07-10). PEMANASAN AJE. WAIT!`;
-  else pesan=`Sekarang jam ${jamNow}:00 WIB. Cari jam STRONG.`;
+  let pesan = "", sesi = "";
+  if(jamNow>=14 && jamNow<17){ let h=hitung("BUY"); pesan=`🔥 SEKARANG LONDON! BUY $${h.entry} | SL $${h.sl} | TP $${h.tp}`; sesi="🟢 SESI SAAT INI: LONDON (14-17) - STRONG NAIK"; }
+  else if(jamNow>=19 && jamNow<22){ let h=hitung("SELL"); pesan=`🔥 SEKARANG NEW YORK! SELL $${h.entry} | SL $${h.sl} | TP $${h.tp}`; sesi="🔴 SESI SAAT INI: NEW YORK (19-22) - STRONG TURUN"; }
+  else if(jamNow>=7 && jamNow<10){ pesan=`⚠️ SEKARANG ASIA (07-10). PEMANASAN AJE. WAIT!`; sesi="🟡 SESI SAAT INI: ASIA (07-10) - PEMANASAN AJE"; }
+  else { pesan=`Sekarang jam ${jamNow}:00 WIB. Cari jam STRONG.`; sesi=`SESI SAAT INI: Jam ${jamNow}:00 WIB`; }
   document.getElementById('jamStrongText').innerHTML = `<b style="color:gold">${pesan}</b>`;
+  document.getElementById('sesiText').innerHTML = sesi;
 }
 analisaJam();
 async function autoHarga(){
   let p = 0;
-  try{ let r = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT'); let d = await r.json(); p = parseFloat(d.price); }catch(e){}
-  if(!p){ try{ let r = await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT'); let d = await r.json(); p = parseFloat(d.result.list[0].lastPrice); }catch(e){} }
+  // Coba 4 sumber, biar ga stuck di "Menghubungkan..."
+  try{ let r = await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT'); let d = await r.json(); p = parseFloat(d.result.list[0].lastPrice); }catch(e){}
+  if(!p){ try{ let r = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT'); let d = await r.json(); p = parseFloat(d.price); }catch(e){} }
+  if(!p){ try{ let r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd'); let d = await r.json(); p = parseFloat(d['bitcoin'].usd); }catch(e){} }
+  if(!p){ try{ let r = await fetch('https://api.kraken.com/0/public/Ticker?pair=XBTUSD'); let d = await r.json(); let k = Object.keys(d.result)[0]; p = parseFloat(d.result[k].c[0]); }catch(e){} }
   if(p > 1000){
     document.getElementById('hargaNow').value = p.toFixed(1);
     document.getElementById('liveText').innerHTML = '● LIVE BTC INDO: $' + p.toFixed(2) + ' - Auto 10 Detik';
     analisaJam();
+  } else {
+    document.getElementById('liveText').innerHTML = '● LIVE BTC: Internet lemot - Klik HITUNG manual';
   }
 }
 setTimeout(autoHarga, 1000);
