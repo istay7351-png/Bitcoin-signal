@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>LinReg Channel + LSMA | BTC M5</title>
+<title>LinReg Channel + LSMA | BTC M5 FIX</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{background:#000;color:#fff;font-family:Arial;margin:0;padding:0;text-align:center}
@@ -17,14 +17,14 @@ body{background:#000;color:#fff;font-family:Arial;margin:0;padding:0;text-align:
 <body>
 
 <div class="header">📈 CHART BTC - LINREG CHANNEL + LSMA</div>
-
 <div id="tv"></div>
-<div class="legend">✅ Biru Atas-Bawah = LinReg Channel &nbsp;|&nbsp; Merah Tengah = LSMA / Garis Tengah Channel &nbsp;|&nbsp; Bollinger & AVG udah dihapus</div>
+<div class="legend">Kalo LinReg belum muncul, klik di chart: <b>fx / Indikator -> Cari Linear Regression Channel -> Klik</b></div>
 
 <div class="box">
 HARGA: <b id="price">-</b> | LSMA: <b id="lsma" style="color:#00b0ff">-</b> | JARAK: <b id="dist">-</b>
 <div id="signal" class="weak">LOADING...</div>
 <div id="detail" style="margin-top:8px;font-size:13px;text-align:center"></div>
+<div id="log" style="font-size:11px;color:#888;text-align:center;margin-top:6px"></div>
 </div>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
@@ -40,24 +40,24 @@ new TradingView.widget({
   "toolbar_bg": "#000000",
   "enable_publishing": false,
   "hide_top_toolbar": false,
-  "hide_legend": false,
-  "save_image": false,
   "container_id": "tv",
-  "studies": [
-    "LinearRegressionChannel@tv-basicstudies"
-  ],
-  "studies_overrides": {
-    "linear regression channel.length": 100,
-    "linear regression channel.source": "close",
-    "linear regression channel.deviation": 2
-  }
+  "studies": ["LinearRegressionChannel@tv-basicstudies"]
 });
 </script>
 
 <script>
+// FIX: Pake Bybit + Binance Vision, bukan Binance.com yg diblokir
 async function getKlines(){
-  let r = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100');
-  return await r.json();
+  try{
+    let r = await fetch('https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=5&limit=100');
+    let j = await r.json();
+    // Bybit format: [time, open, high, low, close, volume]
+    return j.result.list.reverse().map(x=>({o:parseFloat(x[1]), h:parseFloat(x[2]), l:parseFloat(x[3]), c:parseFloat(x[4])}));
+  }catch(e){
+    let r2 = await fetch('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100');
+    let j2 = await r2.json();
+    return j2.map(x=>({o:parseFloat(x[1]), h:parseFloat(x[2]), l:parseFloat(x[3]), c:parseFloat(x[4])}));
+  }
 }
 function calcLSMA(closes, period=100){
   let n = closes.slice(-period);
@@ -70,25 +70,12 @@ function calcLSMA(closes, period=100){
 async function update(){
   try{
     let k=await getKlines();
-    let closes=k.map(x=>parseFloat(x[4]));
+    let closes=k.map(x=>x.c);
     let last=k[k.length-1];
-    let open=parseFloat(last[1]), close=parseFloat(last[4]), high=parseFloat(last[2]), low=parseFloat(last[3]);
+    let open=last.o, close=last.c, high=last.h, low=last.l;
     let {lsma,slope}=calcLSMA(closes, 100);
     let body=Math.abs(close-open), range=high-low;
     let distPct=Math.abs(close-lsma)/lsma*100;
     document.getElementById('price').innerText=close.toFixed(2);
     document.getElementById('lsma').innerText=lsma.toFixed(2);
-    document.getElementById('dist').innerText=distPct.toFixed(4)+'%';
-    let sig=document.getElementById('signal'), det=document.getElementById('detail');
-    let isTouch=distPct<=0.03, isStrong=body>range*0.6;
-    if(close>lsma && isTouch && isStrong && slope>0){ sig.innerText='STRONG BUY'; sig.className='buy'; det.innerText='Tembus LSMA / Tengah Channel ke atas + candle gede.'; }
-    else if(close<lsma && isTouch && isStrong && slope<0){ sig.innerText='STRONG SELL'; sig.className='sell'; det.innerText='Tembus LSMA / Tengah Channel ke bawah + candle gede.'; }
-    else if(isTouch && !isStrong){ sig.innerText='SIDEWAYS - POTENSI FLIP'; sig.className='sideways'; det.innerText='Nyentuh LSMA tapi candle kecil. Tunggu flip.'; }
-    else if(distPct<=0.06){ sig.innerText=close<lsma?'40% SELL':'40% BUY'; sig.className='weak'; det.innerText='Mantul jarak 0.03% dari LSMA, lot kecil aja.'; }
-    else { sig.innerText='WAIT - JAUH DARI LSMA'; sig.className='weak'; det.innerText='Tunggu harga balik ke garis tengah LinReg.'; }
-  }catch(e){}
-}
-update(); setInterval(update,5000);
-</script>
-</body>
-                                                                                       </html>
+    document.getElement
