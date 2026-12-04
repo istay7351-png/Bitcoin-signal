@@ -3,16 +3,14 @@
 <head>
 <title>LinReg + LSMA + Sesi | BTC M5</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 <style>
 body{background:#000;color:#fff;font-family:Arial;margin:0;text-align:center;padding-bottom:20px}
 .header{border:2px solid #ff8c00;border-radius:18px;margin:10px;padding:12px;font-weight:bold}
-#chart{height:480px;margin:10px;border-radius:10px;overflow:hidden}
+#tv{height:500px;margin:10px;border-radius:10px;overflow:hidden;background:#111}
 .box{background:#111;border:1px solid #333;border-radius:12px;margin:10px;padding:12px;text-align:left}
 #signal{font-size:26px;font-weight:bold;padding:14px;border-radius:10px;text-align:center;margin-top:8px}
 .buy{background:#00c853} .sell{background:#d50000}
 .sideways{background:#ffab00;color:#000} .weak{background:#333}
-/* SESI - YANG ILANG TADI */
 .sesi{border:2px solid #ffcc00;border-radius:16px;margin:10px;padding:12px;text-align:left;background:#0a0a0a}
 .sesi.buy-s{border-color:#00e676} .sesi.sell-s{border-color:#ff1744}
 .sesi h3{margin:0;font-size:18px} .sesi .st{font-weight:bold;font-size:16px;margin:4px 0 8px}
@@ -23,58 +21,38 @@ body{background:#000;color:#fff;font-family:Arial;margin:0;text-align:center;pad
 </head>
 <body>
 <div class="header">📈 CHART BTC - LINREG CHANNEL + LSMA<br><span style="font-size:12px;color:#aaa">Binance Proxy Indo</span></div>
-<div id="chart"></div>
-<div style="font-size:12px;color:#aaa">🔵 Biru = LinReg Atas-Bawah &nbsp;|&nbsp; 🔴 Merah = LSMA / Tengah</div>
+
+<!-- CHART TRADINGVIEW - PASTI MUNCUL -->
+<div id="tv"></div>
+<div style="font-size:12px;color:#aaa;padding:0 10px">Di chart atas klik <b>fx / Indikator</b> -> ketik <b>Linear Regression Channel</b> -> klik. Sekali doang, abis itu nempel terus.<br>Settingnya: <b>100 close 2</b> kayak screenshot lu.</div>
 
 <div class="box">
-HARGA: <b id="price">-</b> | LSMA: <b id="lsma" style="color:#ff5252">-</b> | JARAK: <b id="dist">-</b> | PROXY: <b id="proxy" style="color:#00e676">-</b>
-<div id="signal" class="weak">LOADING...</div>
-<div id="detail" style="margin-top:8px;font-size:13px;text-align:center"></div>
+HARGA: <b id="price">Loading...</b> | LSMA: <b id="lsma" style="color:#ff5252">-</b> | JARAK: <b id="dist">-</b> | PROXY: <b id="proxy" style="color:#00e676">-</b>
+<div id="signal" class="weak">LOADING SINYAL...</div>
+<div id="detail" style="margin-top:8px;font-size:13px;text-align:center">Lagi ambil harga Binance...</div>
 </div>
 
-<!-- SESI BALIK LAGI BRO -->
-<div id="sesiBox"></div>
+<div id="sesiBox"><div style="padding:20px;color:#aaa">Loading sesi...</div></div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+new TradingView.widget({
+  "autosize": true,
+  "symbol": "BINANCE:BTCUSDT",
+  "interval": "5",
+  "timezone": "Asia/Jakarta",
+  "theme": "dark",
+  "style": "1",
+  "locale": "id",
+  "toolbar_bg": "#000000",
+  "enable_publishing": false,
+  "container_id": "tv",
+  "studies": ["LinearRegressionChannel@tv-basicstudies"]
+});
+</script>
 
 <script>
-const chart = LightweightCharts.createChart(document.getElementById('chart'), {
-  layout:{background:{color:'#000'}, textColor:'#fff'},
-  grid:{vertLines:{color:'#111'}, horzLines:{color:'#111'}},
-  timeScale:{timeVisible:true, secondsVisible:false}
-});
-const candles = chart.addCandlestickSeries({upColor:'#26a69a', downColor:'#ef5350', wickUpColor:'#26a69a', wickDownColor:'#ef5350'});
-const upperLine = chart.addLineSeries({color:'#00b0ff', lineWidth:2});
-const midLine = chart.addLineSeries({color:'#ff5252', lineWidth:2});
-const lowerLine = chart.addLineSeries({color:'#00b0ff', lineWidth:2});
-
-const PROXIES = [
-  'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100',
-  'https://api.binance.us/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100',
-  'https://corsproxy.io/?url=https%3A%2F%2Fapi.binance.com%2Fapi%2Fv3%2Fklines%3Fsymbol%3DBTCUSDT%26interval%3D5m%26limit%3D100',
-  'https://api.allorigins.win/raw?url=https%3A%2F%2Fapi.binance.com%2Fapi%2Fv3%2Fklines%3Fsymbol%3DBTCUSDT%26interval%3D5m%26limit%3D100'
-];
-async function getKlines(){
-  for(let i=0;i<PROXIES.length;i++){
-    try{
-      document.getElementById('proxy').innerText='Jalur '+(i+1);
-      let r=await fetch(PROXIES[i]); let j=await r.json();
-      if(!j||!j.length) throw new Error('kosong');
-      document.getElementById('proxy').innerText='Jalur '+(i+1)+' OK ✅';
-      return j.map(x=>({time:Math.floor(x[0]/1000), open:parseFloat(x[1]), high:parseFloat(x[2]), low:parseFloat(x[3]), close:parseFloat(x[4])}));
-    }catch(e){ continue; }
-  }
-  throw new Error('gagal');
-}
-function calcLinReg(closes, period=100){
-  let n=closes.slice(-period); let sumX=0,sumY=0,sumXY=0,sumX2=0;
-  for(let i=0;i<n.length;i++){ sumX+=i; sumY+=n[i]; sumXY+=i*n[i]; sumX2+=i*i; }
-  let slope=(n.length*sumXY-sumX*sumY)/(n.length*sumX2-sumX*sumX);
-  let inter=(sumY-slope*sumX)/n.length;
-  let sumSq=0; for(let i=0;i<n.length;i++){ let p=inter+slope*i; sumSq+=(n[i]-p)*(n[i]-p); }
-  let dev=Math.sqrt(sumSq/n.length)*2;
-  return {slope, inter, dev, lsma:inter+slope*(n.length-1)};
-}
-
-// === SESI - KAYAK SCREENSHOT LU ===
+// === SESI LANGSUNG DIMUNCULIN DULUAN, GA NUNGGU API ===
 const SESSIONS=[
   {h:'07-10 WIB - ASIA', s:7, e:10, label:'PEMANASAN AJE'},
   {h:'10-13 WIB - ASIA-LONDON', s:10, e:13, label:'NETRAL'},
@@ -84,13 +62,70 @@ const SESSIONS=[
   {h:'22-00 WIB - NY LANJUT', s:22, e:24, label:'LANJUTAN'},
 ];
 function renderSesi(price, slope, distPct){
-  let now=new Date(); let jam=now.getHours(); // HP lu udah WIB
+  let jam=new Date().getHours();
   let html='';
   SESSIONS.forEach(s=>{
     let aktif = jam>=s.s && jam<s.e;
     let isBuy = slope>0;
-    let status='', cls='', entry='WAIT', sl='-', tp='-';
-    if(aktif){
-      if(distPct<=0.06){
-        if(isBuy){ status='BUY | '+s.label; cls='buy-s'; entry='$'+price.toFixed(1); sl='$'+(price-4).toFixed(1); tp='$'+(price+6).toFixed(1); }
-        else{ status='SELL | '+s.label; cls='sell-s'; entry='$'+price.toFixed(1); sl='$
+    let status='WAIT | '+s.label, cls='', entry='$WAIT', sl='-', tp='-';
+    if(aktif && price>0 && distPct<=0.06){
+      if(isBuy){ status='BUY | '+s.label; cls='buy-s'; entry='$'+price.toFixed(1); sl='$'+(price-4).toFixed(1); tp='$'+(price+6).toFixed(1); }
+      else{ status='SELL | '+s.label; cls='sell-s'; entry='$'+price.toFixed(1); sl='$'+(price+4).toFixed(1); tp='$'+(price-6).toFixed(1); }
+    } else if(aktif && price>0){ status='WAIT | '+s.label; entry='$'+price.toFixed(1); }
+    let warna = status.includes('BUY')?'#00e676':status.includes('SELL')?'#ff1744':'#ffcc00';
+    html+=`<div class="sesi ${cls}"><h3>${s.h}</h3><div class="st" style="color:${warna}">${status} ${aktif?'● LIVE':''}</div><div class="row"><div><span>ENTRY</span><br><b>${entry}</b></div><div><span>SL</span><br><b style="color:#ff1744">${sl}</b></div><div><span>TP</span><br><b style="color:#00e676">${tp}</b></div></div></div>`;
+  });
+  document.getElementById('sesiBox').innerHTML=html;
+}
+renderSesi(0, 1, 999); // munculin dulu biar ga item
+
+// === BINANCE PROXY INDO ===
+async function getKlines(){
+  const urls=[
+    'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100',
+    'https://api.binance.us/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100',
+    'https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=5&limit=100'
+  ];
+  for(let i=0;i<urls.length;i++){
+    try{
+      document.getElementById('proxy').innerText='Jalur '+(i+1);
+      let r=await fetch(urls[i]); let j=await r.json();
+      // Bybit format beda
+      if(j.result){ document.getElementById('proxy').innerText='Bybit OK ✅'; return j.result.list.reverse().map(x=>({o:parseFloat(x[1]),h:parseFloat(x[2]),l:parseFloat(x[3]),c:parseFloat(x[4])})); }
+      if(j.length){ document.getElementById('proxy').innerText='Binance Jalur '+(i+1)+' OK ✅'; return j.map(x=>({o:parseFloat(x[1]),h:parseFloat(x[2]),l:parseFloat(x[3]),c:parseFloat(x[4])})); }
+    }catch(e){ continue; }
+  }
+  throw new Error('gagal');
+}
+function calcLSMA(closes, period=100){
+  let n=closes.slice(-period); let sumX=0,sumY=0,sumXY=0,sumX2=0;
+  for(let i=0;i<n.length;i++){ sumX+=i; sumY+=n[i]; sumXY+=i*n[i]; sumX2+=i*i; }
+  let slope=(n.length*sumXY-sumX*sumY)/(n.length*sumX2-sumX*sumX);
+  let inter=(sumY-slope*sumX)/n.length;
+  return {lsma:inter+slope*(n.length-1), slope};
+}
+async function update(){
+  try{
+    let k=await getKlines();
+    let closes=k.map(x=>x.c); let last=k[k.length-1];
+    let close=last.c, open=last.o, high=last.h, low=last.l;
+    let {lsma,slope}=calcLSMA(closes,100);
+    let body=Math.abs(close-open), range=high-low;
+    let distPct=Math.abs(close-lsma)/lsma*100;
+    document.getElementById('price').innerText=close.toFixed(2);
+    document.getElementById('lsma').innerText=lsma.toFixed(2);
+    document.getElementById('dist').innerText=distPct.toFixed(4)+'%';
+    let sig=document.getElementById('signal'), det=document.getElementById('detail');
+    let isTouch=distPct<=0.03, isStrong=body>range*0.6;
+    if(close>lsma && isTouch && isStrong && slope>0){ sig.innerText='STRONG BUY'; sig.className='buy'; det.innerText='Tembus LSMA ke atas + candle gede.'; }
+    else if(close<lsma && isTouch && isStrong && slope<0){ sig.innerText='STRONG SELL'; sig.className='sell'; det.innerText='Tembus LSMA ke bawah + candle gede.'; }
+    else if(isTouch && !isStrong){ sig.innerText='SIDEWAYS - POTENSI FLIP'; sig.className='sideways'; det.innerText='Nyentuh LSMA tapi candle kecil.'; }
+    else if(distPct<=0.06){ sig.innerText=close<lsma?'40% SELL':'40% BUY'; sig.className='weak'; det.innerText='Mantul deket LSMA.'; }
+    else { sig.innerText='WAIT - JAUH DARI LSMA'; sig.className='weak'; det.innerText='Tunggu harga balik ke garis tengah.'; }
+    renderSesi(close, slope, distPct);
+  }catch(e){ document.getElementById('detail').innerText='API gagal, refresh lagi bro. Sesi tetep tampil di bawah.'; }
+}
+update(); setInterval(update,10000);
+</script>
+</body>
+  </html>
