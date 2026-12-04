@@ -1,20 +1,23 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GARI 80 - 5M NO PROXY</title><style>body{background:#0a0a0a;color:#fff;font-family:Arial;margin:0;padding:10px}.card{background:#111;border:1px solid #333;border-radius:12px;padding:12px;margin-bottom:10px}.price{font-size:30px;font-weight:900;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.box{background:#1a1a1a;padding:10px;border-radius:8px;text-align:center}.box span{font-size:11px;color:#aaa}.box b{font-size:14px}.big{font-size:24px;font-weight:900;text-align:center;padding:14px;border-radius:12px;margin-bottom:10px}button{width:100%;padding:12px;background:#ffcc00;border:none;border-radius:10px;font-weight:900}</style></head><body>
-<div class="card"><div style="text-align:center;font-size:12px;color:#aaa">BTC / USDT - 5M - NO PROXY 🇮🇩</div><div class="price" id="harga">Loading...</div><div style="text-align:center;font-size:12px" id="jam">--:--:--</div><div class="grid"><div class="box"><span>GARIS ATAS</span><br><b id="up" style="color:#2196f3">-</b></div><div class="box"><span>GARIS BAWAH</span><br><b id="low" style="color:#ff5252">-</b></div><div class="box"><span>POSISI LSMA</span><br><b id="posisi">-</b></div><div class="box"><span>MANTUL?</span><br><b id="mantul">-</b></div></div></div>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GARI 80 - 5M VISION</title><style>body{background:#0a0a0a;color:#fff;font-family:Arial;margin:0;padding:10px}.card{background:#111;border:1px solid #333;border-radius:12px;padding:12px;margin-bottom:10px}.price{font-size:30px;font-weight:900;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.box{background:#1a1a1a;padding:10px;border-radius:8px;text-align:center}.box span{font-size:11px;color:#aaa}.box b{font-size:14px}.big{font-size:24px;font-weight:900;text-align:center;padding:14px;border-radius:12px;margin-bottom:10px}button{width:100%;padding:12px;background:#ffcc00;border:none;border-radius:10px;font-weight:900}</style></head><body>
+<div class="card"><div style="text-align:center;font-size:12px;color:#aaa">BTC / USDT - 5M - BINANCE VISION 🇮🇩</div><div class="price" id="harga">Loading...</div><div style="text-align:center;font-size:12px" id="jam">--:--:--</div><div style="text-align:center;font-size:11px;color:#ffcc00;margin-top:6px" id="debug">Cek jalur...</div>
+<div class="grid"><div class="box"><span>GARIS ATAS</span><br><b id="up" style="color:#2196f3">-</b></div><div class="box"><span>GARIS BAWAH</span><br><b id="low" style="color:#ff5252">-</b></div><div class="box"><span>POSISI LSMA</span><br><b id="posisi">-</b></div><div class="box"><span>MANTUL?</span><br><b id="mantul">-</b></div></div></div>
 <div class="big" id="sinyalBig" style="background:#333">MENUNGGU...</div><div style="text-align:center;font-size:12px;color:#aaa;margin-bottom:10px" id="alasan">-</div>
 <div class="card"><div style="font-size:12px;margin-bottom:8px">📈 CHART TRADINGVIEW - BTCUSDT - 5M</div><div class="tradingview-widget-container" style="height:380px"><div id="tv"></div><script src="https://s3.tradingview.com/tv.js"></script><script>new TradingView.widget({"width":"100%","height":380,"symbol":"BINANCE:BTCUSDT","interval":"5","timezone":"Asia/Jakarta","theme":"dark","style":"1","locale":"id","toolbar_bg":"#000","enable_publishing":false,"hide_top_toolbar":false,"save_image":false,"container_id":"tv","studies":["STD;Linear_Regression_Channel"]});</script></div></div>
 <div class="card"><h3>🎯 SESI LONDON 14-17 WIB - 5M</h3><div id="sesiBox">Loading...</div></div>
 <button onclick="location.reload()">🔄 REFRESH</button>
 <script>
 let closes=[],lows=[],highs=[];
+function setD(t){document.getElementById('debug').innerText=t;}
 async function ambilData(){
-  // 1. Binance US - paling lolos di Indo, tanpa proxy
-  try{let r=await fetch('https://api.binance.us/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100');let d=await r.json();if(d&&d.length>10){closes=d.map(x=>parseFloat(x[4]));lows=d.map(x=>parseFloat(x[3]));highs=d.map(x=>parseFloat(x[2]));hitung();return;}}catch(e){}
-  // 2. Bybit langsung
-  try{let r=await fetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=5&limit=100');let d=await r.json();if(d.result&&d.result.list){let l=d.result.list.reverse();closes=l.map(x=>parseFloat(x[4]));lows=l.map(x=>parseFloat(x[3]));highs=l.map(x=>parseFloat(x[2]));hitung();return;}}catch(e){}
-  // 3. Kraken langsung
-  try{let r=await fetch('https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=5');let d=await r.json();let k=Object.values(d.result)[0];closes=k.map(x=>parseFloat(x[4]));lows=k.map(x=>parseFloat(x[3]));highs=k.map(x=>parseFloat(x[2]));hitung();return;}catch(e){}
-  // 4. CoinGecko - cuma harga doang, biar ga Loading terus
-  try{let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd');let d=await r.json();document.getElementById('harga').innerText='$'+d.bitcoin.usd.toLocaleString();document.getElementById('alasan').innerText='Kline ke-block, tapi harga live jalan. Baca sinyal manual dari chart bawah.';}catch(e){document.getElementById('harga').innerText='CEK DATA - REFRESH LAGI';}
+  setD('Coba 1: Binance Vision...');
+  try{let r=await fetch('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100');let d=await r.json();if(d&&d.length>10){setD('✅ TEMBUS via Binance Vision');closes=d.map(x=>parseFloat(x[4]));lows=d.map(x=>parseFloat(x[3]));highs=d.map(x=>parseFloat(x[2]));hitung();return;}}catch(e){setD('Gagal 1, coba 2...');}
+  setD('Coba 2: Binance US...');
+  try{let r=await fetch('https://api.binance.us/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100');let d=await r.json();if(d&&d.length>10){setD('✅ TEMBUS via Binance US');closes=d.map(x=>parseFloat(x[4]));lows=d.map(x=>parseFloat(x[3]));highs=d.map(x=>parseFloat(x[2]));hitung();return;}}catch(e){}
+  setD('Coba 3: Bybit...');
+  try{let r=await fetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=5&limit=100');let d=await r.json();if(d.result&&d.result.list){setD('✅ TEMBUS via Bybit');let l=d.result.list.reverse();closes=l.map(x=>parseFloat(x[4]));lows=l.map(x=>parseFloat(x[3]));highs=l.map(x=>parseFloat(x[2]));hitung();return;}}catch(e){}
+  setD('❌ SEMUA API KE-BLOCK PROVIDER');
+  document.getElementById('harga').innerText='API KE-BLOCK';
+  document.getElementById('alasan').innerText='Provider lu block API crypto. Solusi: Nyalain VPN / ganti ke WiFi. Chart bawah tetap bisa dibaca manual.';
 }
 function hitung(){
   let price=closes[closes.length-1];let n=closes.slice(-100),len=n.length,sx=0,sy=0,sxy=0,sxx=0;
@@ -33,4 +36,11 @@ function hitung(){
   else if(mantulA&&lsmaDiAtas){s='🔴 SELL STRONG';c='#ff1744';bg='#330000';al='Mantul ATAS (5M) + LSMA di ATAS = SELL VALID';}
   else if(mantulB&&lsmaDiAtas){s='🟡 SIDEWAYS';c='#ffcc00';bg='#333300';al='Mantul BAWAH tapi LSMA DI ATAS = JANGAN BUY';}
   else if(mantulA&&lsmaDiBawah){s='🟡 SIDEWAYS';c='#ffcc00';bg='#333300';al='Mantul ATAS tapi LSMA DI BAWAH = JANGAN SELL';}
-  else{s='⏳ WAIT - BELUM MANTUL';c='#fff';bg='#222';al='Tunggu candle 5M nyentuh ATAS / BAWAH
+  else{s='⏳ WAIT - BELUM MANTUL';c='#fff';bg='#222';al='Tunggu candle 5M nyentuh ATAS / BAWAH dulu';}
+  let big=document.getElementById('sinyalBig');big.innerText=s;big.style.color=c;big.style.background=bg;
+  document.getElementById('alasan').innerText=al;
+  document.getElementById('sesiBox').innerHTML='<b style="color:'+c+'">'+s+'</b><br>ENTRY $'+price.toFixed(0)+' | SL $'+(s.includes('BUY')?(lower-100).toFixed(0):s.includes('SELL')?(upper+100).toFixed(0):'-')+' | TP $'+(s.includes('BUY')?upper.toFixed(0):s.includes('SELL')?lower.toFixed(0):'-');
+}
+setInterval(()=>{document.getElementById('jam').innerText=new Date().toLocaleTimeString('id-ID')+' WIB';},1000);
+ambilData();setInterval(ambilData,15000);
+</script></body></html>
