@@ -1,130 +1,94 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BITCOIN SIGNAL - GARI V5</title>
+<title>LinReg Channel + LSMA | BTC M5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{background:#000;color:#fff;font-family:Arial;padding:12px;text-align:center;margin:0}
-.box{background:#111;border:2px solid #f7931a;border-radius:15px;padding:14px;margin:10px auto;max-width:750px}
-button{background:#f7931a;color:#000;padding:12px;border:none;border-radius:10px;font-weight:bold;width:100%;font-size:15px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #f7931a;background:#111;color:#fff;text-align:center;font-size:16px;font-weight:bold;box-sizing:border-box}
-.ind{border:1px solid #333;border-radius:10px;padding:10px;margin:6px 0;text-align:left;font-size:13px}
+body{background:#000;color:#fff;font-family:Arial;margin:0;padding:0;text-align:center}
+.header{border:2px solid #ff8c00;border-radius:18px;margin:10px;padding:12px;font-weight:bold;font-size:18px}
+#tv{height:520px;margin:10px;border-radius:10px;overflow:hidden}
+.box{background:#111;border:1px solid #333;border-radius:12px;margin:10px;padding:12px;text-align:left}
+#signal{font-size:26px;font-weight:bold;padding:14px;border-radius:10px;text-align:center}
+.buy{background:#00c853} .sell{background:#d50000}
+.sideways{background:#ffab00;color:#000} .weak{background:#333}
+.legend{font-size:12px;color:#aaa;margin:8px}
 </style>
 </head>
 <body>
-<h2>₿ BITCOIN SIGNAL - GARI V5</h2>
-<p>Bollinger + AVG + LSMA | BTC INDO M5 | JAM STRONG</p>
+
+<div class="header">📈 CHART BTC - LINREG CHANNEL + LSMA</div>
+
+<div id="tv"></div>
+<div class="legend">✅ Biru Atas-Bawah = LinReg Channel &nbsp;|&nbsp; Merah Tengah = LSMA / Garis Tengah Channel &nbsp;|&nbsp; Bollinger & AVG udah dihapus</div>
 
 <div class="box">
-<h3>📈 CHART BTC - INDIKATOR UDAH NYALA</h3>
-<div id="tv_btc" style="height:480px;width:100%"></div>
+HARGA: <b id="price">-</b> | LSMA: <b id="lsma" style="color:#00b0ff">-</b> | JARAK: <b id="dist">-</b>
+<div id="signal" class="weak">LOADING...</div>
+<div id="detail" style="margin-top:8px;font-size:13px;text-align:center"></div>
+</div>
+
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 new TradingView.widget({
-"width":"100%","height":480,
-"symbol":"BINANCE:BTCUSDT","interval":"5","timezone":"Asia/Jakarta","theme":"dark","style":"1","locale":"id","container_id":"tv_btc",
-"hide_side_toolbar":false,
-"studies":[
-  "BollingerBands@tv-basicstudies",
-  "Moving Average@tv-basicstudies",
-  "Moving Average Exponential@tv-basicstudies",
-  "Volume@tv-basicstudies"
-],
-"studies_overrides":{
-  "bollinger bands.median.color":"#FFD700",
-  "bollinger bands.upper.color":"#00ff88",
-  "bollinger bands.lower.color":"#ff4444",
-  "moving average.plot.color":"#FFD700",
-  "moving average exponential.plot.color":"#00aaff"
-}
+  "autosize": true,
+  "symbol": "BINANCE:BTCUSDT",
+  "interval": "5",
+  "timezone": "Asia/Jakarta",
+  "theme": "dark",
+  "style": "1",
+  "locale": "id",
+  "toolbar_bg": "#000000",
+  "enable_publishing": false,
+  "hide_top_toolbar": false,
+  "hide_legend": false,
+  "save_image": false,
+  "container_id": "tv",
+  "studies": [
+    "LinearRegressionChannel@tv-basicstudies"
+  ],
+  "studies_overrides": {
+    "linear regression channel.length": 100,
+    "linear regression channel.source": "close",
+    "linear regression channel.deviation": 2
+  }
 });
 </script>
-<p style="font-size:11px;color:#aaa;text-align:left">
-✅ <b>Kuning = AVG / MA 20 (Garis Tengah)</b><br>
-✅ <b>Hijau Atas + Merah Bawah = Bollinger</b><br>
-✅ <b>Biru = EMA / LSMA (Garis Trend)</b><br>
-Kalo di chart belum muncul, klik <b>Indikator / fx</b> di atas chart > cari <b>Bollinger Bands</b> + <b>Moving Average</b>
-</p>
-</div>
-
-<div class="box" style="border-color:#00ff88">
-<h3>⏰ AI JAM STRONG + ENTRY / SL / TP</h3>
-<p id="liveText" style="font-size:12px;color:#00ff88">● LIVE BTC: Menghubungkan...</p>
-<p id="sesiText" style="font-size:13px;font-weight:bold;color:gold"></p>
-<p style="font-size:12px;color:#aaa">Harga otomatis dari chart BTC atas:</p>
-<input id="hargaNow" type="number" value="59200">
-<button onclick="analisaJam()" style="margin-top:10px">🔄 HITUNG ENTRY / SL / TP</button>
-<p id="jamStrongText" style="font-size:14px"></p>
-<div id="jamTable"></div>
-</div>
-
-<div class="box" style="text-align:left;font-size:13px">
-<b>🔥 INDIKATOR SESI - BACA INI DULU:</b><br>
-<div class="ind">🌅 <b>07-10 ASIA:</b> PEMANASAN AJE - Jangan entry, market tipis</div>
-<div class="ind">🌤️ <b>10-13 ASIA-LONDON:</b> NETRAL - Tunggu London buka</div>
-<div class="ind" style="border-color:#00ff88">🔥 <b>14-17 LONDON:</b> STRONG NAIK - Cari BUY di AVG</div>
-<div class="ind">🌇 <b>17-19 LONDON-NY:</b> MEDIUM - Hati-hati, rawan false</div>
-<div class="ind" style="border-color:red">🔥 <b>19-22 NEW YORK:</b> STRONG TURUN - Cari SELL di AVG</div>
-<div class="ind">🌙 <b>22-00 NY LANJUT:</b> NETRAL - Jangan kejar</div>
-<div class="ind">🌙 <b>00-02 CLOSE:</b> REVERSAL - Sering balik arah</div>
-<b>RULE V5:</b> 1. Sentuh Bollinger lalu balik ke dalam = Pemanasan<br>
-2. Balik ke AVG + Hammer / Shooting Star = Sinyal Kedua<br>
-3. SL $1, TP $2. Cuma Pemanasan = JANGAN ENTRY!
-</div>
 
 <script>
-function analisaJam(){
-  let harga = parseFloat(document.getElementById('hargaNow').value);
-  if(!harga || harga < 1000) harga = 59200;
-  function hitung(arah){
-    if(arah=="BUY") return {entry:harga.toFixed(1), sl:(harga-1).toFixed(1), tp:(harga+2).toFixed(1)};
-    if(arah=="SELL") return {entry:harga.toFixed(1), sl:(harga+1).toFixed(1), tp:(harga-2).toFixed(1)};
-    return {entry:"WAIT", sl:"-", tp:"-"};
-  }
-  const jamData = [
-    {jam:"07-10", sesi:"ASIA", arah:"WAIT", status:"PEMANASAN AJE", warna:"yellow"},
-    {jam:"10-13", sesi:"ASIA-LONDON", arah:"WAIT", status:"NETRAL", warna:"yellow"},
-    {jam:"14-17", sesi:"LONDON", arah:"BUY", status:"STRONG NAIK", warna:"#00ff88"},
-    {jam:"17-19", sesi:"LONDON-NY", arah:"WAIT", status:"MEDIUM", warna:"yellow"},
-    {jam:"19-22", sesi:"NEW YORK", arah:"SELL", status:"STRONG TURUN", warna:"red"},
-    {jam:"22-00", sesi:"NY LANJUT", arah:"WAIT", status:"NETRAL", warna:"yellow"},
-    {jam:"00-02", sesi:"CLOSE", arah:"WAIT", status:"REVERSAL", warna:"yellow"},
-  ];
-  let html = "";
-  jamData.forEach(d=>{
-    let h = hitung(d.arah);
-    html += `<div style="background:#000;border:1px solid ${d.warna};border-radius:10px;padding:10px;margin:8px 0;text-align:left"><b>${d.jam} WIB - ${d.sesi}</b><br><span style="color:${d.warna};font-weight:bold;font-size:13px">${d.arah} | ${d.status}</span><div style="display:flex;justify-content:space-between;margin-top:8px;text-align:center;border-top:1px solid #333;padding-top:8px"><div>ENTRY<br><b style="color:#fff">$${h.entry}</b></div><div>SL<br><b style="color:red">$${h.sl}</b></div><div>TP<br><b style="color:#00ff88">$${h.tp}</b></div></div></div>`;
-  });
-  html += `<p style="font-size:11px;color:#aaa">Harga acuan Chart BTC INDO: $${harga.toFixed(2)} | SL $1 | TP $2</p>`;
-  document.getElementById('jamTable').innerHTML = html;
-  let jamNow = new Date().getHours();
-  let pesan = "", sesi = "";
-  if(jamNow>=14 && jamNow<17){ let h=hitung("BUY"); pesan=`🔥 SEKARANG LONDON! BUY $${h.entry} | SL $${h.sl} | TP $${h.tp}`; sesi="🟢 SESI SAAT INI: LONDON (14-17) - STRONG NAIK"; }
-  else if(jamNow>=19 && jamNow<22){ let h=hitung("SELL"); pesan=`🔥 SEKARANG NEW YORK! SELL $${h.entry} | SL $${h.sl} | TP $${h.tp}`; sesi="🔴 SESI SAAT INI: NEW YORK (19-22) - STRONG TURUN"; }
-  else if(jamNow>=7 && jamNow<10){ pesan=`⚠️ SEKARANG ASIA (07-10). PEMANASAN AJE. WAIT!`; sesi="🟡 SESI SAAT INI: ASIA (07-10) - PEMANASAN AJE"; }
-  else { pesan=`Sekarang jam ${jamNow}:00 WIB. Cari jam STRONG.`; sesi=`SESI SAAT INI: Jam ${jamNow}:00 WIB`; }
-  document.getElementById('jamStrongText').innerHTML = `<b style="color:gold">${pesan}</b>`;
-  document.getElementById('sesiText').innerHTML = sesi;
+async function getKlines(){
+  let r = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=100');
+  return await r.json();
 }
-analisaJam();
-async function autoHarga(){
-  let p = 0;
-  // Coba 4 sumber, biar ga stuck di "Menghubungkan..."
-  try{ let r = await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT'); let d = await r.json(); p = parseFloat(d.result.list[0].lastPrice); }catch(e){}
-  if(!p){ try{ let r = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT'); let d = await r.json(); p = parseFloat(d.price); }catch(e){} }
-  if(!p){ try{ let r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd'); let d = await r.json(); p = parseFloat(d['bitcoin'].usd); }catch(e){} }
-  if(!p){ try{ let r = await fetch('https://api.kraken.com/0/public/Ticker?pair=XBTUSD'); let d = await r.json(); let k = Object.keys(d.result)[0]; p = parseFloat(d.result[k].c[0]); }catch(e){} }
-  if(p > 1000){
-    document.getElementById('hargaNow').value = p.toFixed(1);
-    document.getElementById('liveText').innerHTML = '● LIVE BTC INDO: $' + p.toFixed(2) + ' - Auto 10 Detik';
-    analisaJam();
-  } else {
-    document.getElementById('liveText').innerHTML = '● LIVE BTC: Internet lemot - Klik HITUNG manual';
-  }
+function calcLSMA(closes, period=100){
+  let n = closes.slice(-period);
+  let sumX=0,sumY=0,sumXY=0,sumX2=0;
+  for(let i=0;i<n.length;i++){ sumX+=i; sumY+=n[i]; sumXY+=i*n[i]; sumX2+=i*i; }
+  let slope=(n.length*sumXY-sumX*sumY)/(n.length*sumX2-sumX*sumX);
+  let inter=(sumY-slope*sumX)/n.length;
+  return {lsma: inter+slope*(n.length-1), slope};
 }
-setTimeout(autoHarga, 1000);
-setInterval(autoHarga, 10000);
+async function update(){
+  try{
+    let k=await getKlines();
+    let closes=k.map(x=>parseFloat(x[4]));
+    let last=k[k.length-1];
+    let open=parseFloat(last[1]), close=parseFloat(last[4]), high=parseFloat(last[2]), low=parseFloat(last[3]);
+    let {lsma,slope}=calcLSMA(closes, 100);
+    let body=Math.abs(close-open), range=high-low;
+    let distPct=Math.abs(close-lsma)/lsma*100;
+    document.getElementById('price').innerText=close.toFixed(2);
+    document.getElementById('lsma').innerText=lsma.toFixed(2);
+    document.getElementById('dist').innerText=distPct.toFixed(4)+'%';
+    let sig=document.getElementById('signal'), det=document.getElementById('detail');
+    let isTouch=distPct<=0.03, isStrong=body>range*0.6;
+    if(close>lsma && isTouch && isStrong && slope>0){ sig.innerText='STRONG BUY'; sig.className='buy'; det.innerText='Tembus LSMA / Tengah Channel ke atas + candle gede.'; }
+    else if(close<lsma && isTouch && isStrong && slope<0){ sig.innerText='STRONG SELL'; sig.className='sell'; det.innerText='Tembus LSMA / Tengah Channel ke bawah + candle gede.'; }
+    else if(isTouch && !isStrong){ sig.innerText='SIDEWAYS - POTENSI FLIP'; sig.className='sideways'; det.innerText='Nyentuh LSMA tapi candle kecil. Tunggu flip.'; }
+    else if(distPct<=0.06){ sig.innerText=close<lsma?'40% SELL':'40% BUY'; sig.className='weak'; det.innerText='Mantul jarak 0.03% dari LSMA, lot kecil aja.'; }
+    else { sig.innerText='WAIT - JAUH DARI LSMA'; sig.className='weak'; det.innerText='Tunggu harga balik ke garis tengah LinReg.'; }
+  }catch(e){}
+}
+update(); setInterval(update,5000);
 </script>
 </body>
-  </html>
+                                                                                       </html>
