@@ -1,31 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GARI 80 - NO MIDLINE</title>
-<style>
-*{box-sizing:border-box}body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;margin:0;padding:10px}
-.card{background:#111;border:1px solid #333;border-radius:12px;padding:12px;margin-bottom:10px}
-.price{font-size:32px;font-weight:900;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.box{background:#1a1a1a;padding:10px;border-radius:8px;text-align:center}
-.box span{font-size:11px;color:#aaa}.box b{font-size:14px}
-canvas{width:100%;height:320px;background:#000;border-radius:8px}
-.sesi{background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:10px;margin-bottom:8px}
-.sesi h3{margin:0 0 5px 0;font-size:13px}.sesi .st{font-weight:800;font-size:14px;margin-bottom:8px}
-.sesi .row{display:flex;justify-content:space-between;text-align:center}.sesi .row span{font-size:10px;color:#aaa}
-.sesi.buy-s{border-color:#00e676}.sesi.sell-s{border-color:#ff1744}.sesi.side-s{border-color:#ffcc00}
-.big{font-size:26px;font-weight:900;text-align:center;padding:14px;border-radius:12px;margin-bottom:10px}
-button{width:100%;padding:12px;background:#ffcc00;border:none;border-radius:10px;font-weight:900;font-size:16px}
-</style>
-</head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GARI 80 - NO MIDLINE</title>
+<style>body{background:#0a0a0a;color:#fff;font-family:Arial;margin:0;padding:10px}.card{background:#111;border:1px solid #333;border-radius:12px;padding:12px;margin-bottom:10px}.price{font-size:32px;font-weight:900;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.box{background:#1a1a1a;padding:10px;border-radius:8px;text-align:center}.box span{font-size:11px;color:#aaa}.box b{font-size:14px}canvas{width:100%;height:300px;background:#000;border-radius:8px}.big{font-size:24px;font-weight:900;text-align:center;padding:14px;border-radius:12px;margin-bottom:10px}button{width:100%;padding:12px;background:#ffcc00;border:none;border-radius:10px;font-weight:900}</style></head>
 <body>
-
-<div class="card">
-<div style="text-align:center;font-size:12px;color:#aaa">BTC / USDT - BINANCE - LIVE - NO MIDLINE</div>
-<div class="price" id="harga">Loading...</div>
-<div style="text-align:center;font-size:12px" id="jam">--:--:-- WIB</div>
-<div class="grid">
-<div class="box"><span>GARIS ATAS</span><br><b id="up" style="color:#2196f3">-</b></div>
-<div class="box"><span>GARIS BAWAH</span><br><b id="low" style="
+<div class="card"><div style="text-align:center;font-size:12px;color:#aaa">BTC / USDT - NO MIDLINE - CUMA ATAS & BAWAH</div>
+<div class="price" id="harga">Loading...</div><div style="text-align:center;font-size:12px" id="jam">--:--:--</div>
+<div class="grid"><div class="box"><span>GARIS ATAS</span><br><b id="up" style="color:#2196f3">-</b></div><div class="box"><span>GARIS BAWAH</span><br><b id="low" style="color:#ff5252">-</b></div><div class="box"><span>POSISI LSMA</span><br><b id="posisi">-</b></div><div class="box"><span>MANTUL?</span><br><b id="mantul">-</b></div></div></div>
+<div class="big" id="sinyalBig" style="background:#333">MENUNGGU...</div><div style="text-align:center;font-size:12px;color:#aaa;margin-bottom:10px" id="alasan">-</div>
+<div class="card"><canvas id="chart"></canvas><div style="font-size:11px;text-align:center;color:#aaa">CUMA 2 GARIS - ATAS & BAWAH - TANPA GARIS TENGAH</div></div>
+<div class="card"><h3>🎯 SESI - LONDON 14-17 WIB</h3><div id="s
