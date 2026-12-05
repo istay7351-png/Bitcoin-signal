@@ -1,24 +1,108 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>BTC - SIGNAL + CHART REALTIME</title><style>body{background:#0a0a0a;color:#fff;font-family:Arial;margin:0;padding:10px}.card{background:#111;border:1px solid #333;border-radius:12px;padding:12px;margin-bottom:10px}.price{font-size:32px;font-weight:900;text-align:center;color:#ffd700}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.box{background:#1a1a1a;padding:10px;border-radius:8px;text-align:center}.box span{font-size:11px;color:#aaa}.box b{font-size:12px}.big{font-size:20px;font-weight:900;text-align:center;padding:14px;border-radius:12px;margin-bottom:10px}button{width:100%;padding:12px;background:#ffd700;border:none;border-radius:10px;font-weight:900;color:#000}.ok{color:#00e676}.no{color:#ff1744}.warn{color:#ffd700}#chart{width:100%;height:420px;background:#000;border-radius:10px;overflow:hidden}.tf{display:flex;gap:6px;margin:8px 0}.tf button{background:#222;color:#fff;padding:8px;border:1px solid #333;border-radius:8px;flex:1}.tf button.on{background:#ffd700;color:#000;font-weight:900}.leg{font-size:11px;color:#aaa;text-align:center;margin-top:6px}</style></head><body>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GARI 80 - XAUUSD 5M - ALMA + BAR CONFIRM</title><style>body{background:#0a0a0a;color:#fff;font-family:Arial;margin:0;padding:10px}.card{background:#111;border:1px solid #333;border-radius:12px;padding:12px;margin-bottom:10px}.price{font-size:30px;font-weight:900;text-align:center;color:#ffd700}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.box{background:#1a1a1a;padding:10px;border-radius:8px;text-align:center}.box span{font-size:11px;color:#aaa}.box b{font-size:12px}.big{font-size:22px;font-weight:900;text-align:center;padding:14px;border-radius:12px;margin-bottom:10px}button{width:100%;padding:12px;background:#ffd700;border:none;border-radius:10px;font-weight:900;color:#000}.ok{color:#00e676}.no{color:#ff1744}.warn{color:#ffd700}</style></head><body>
+<div class="card"><div style="text-align:center;font-size:12px;color:#aaa">XAU / USD - GOLD SPOT - 5M - GARI 80 - ALMA + BAR CONFIRM 🇮🇩</div><div class="price" id="harga">Loading...</div><div style="text-align:center;font-size:12px" id="jam">--:--:--</div><div style="text-align:center;font-size:11px;color:#ffcc00;margin-top:6px" id="debug">Cek jalur...</div>
+<div class="grid"><div class="box"><span>ALMA 9</span><br><b id="up" style="color:#ffd700">-</b></div><div class="box"><span>LSMA 25</span><br><b id="low" style="color:#2196f3">-</b></div><div class="box"><span>POLA CANDLE</span><br><b id="pola">-</b></div><div class="box"><span>BAR CONFIRM</span><br><b id="bar">-</b></div><div class="box"><span>POSISI ALMA</span><br><b id="posisi">-</b></div><div class="box"><span>STATUS</span><br><b id="mantul">-</b></div></div></div>
+<div class="big" id="sinyalBig" style="background:#333">MENUNGGU...</div><div style="text-align:center;font-size:12px;color:#aaa;margin-bottom:10px" id="alasan">-</div>
 
-<!-- ATAS = SINYAL BAR CONFIRM -->
-<div class="card"><div style="text-align:center;font-size:12px;color:#aaa">BTC/USDT 5M - BAR CONFIRM 🇮🇩</div><div class="price" id="harga">Loading...</div><div style="text-align:center;font-size:12px" id="jam">--</div><div style="text-align:center;font-size:11px;color:#ffcc00" id="debug">Konek...</div><div class="grid"><div class="box"><span>LSMA 25</span><br><b id="lsma">-</b></div><div class="box"><span>POLA</span><br><b id="pola">-</b></div><div class="box"><span>BAR CONFIRM</span><br><b id="bar">-</b></div><div class="box"><span>STATUS</span><br><b id="status">-</b></div></div></div>
-<div class="big" id="sinyal" style="background:#333">MENUNGGU...</div>
-<div class="card"><div id="detail" style="font-size:13px;line-height:1.7">Loading...</div></div>
-<div class="card"><h3 style="margin:0 0 8px">🎯 ENTRY - MUNCUL KALO BAR CONFIRM VALID</h3><div id="plan" style="font-size:14px;line-height:1.7">-</div></div>
+<div class="card"><div style="font-size:12px;margin-bottom:8px">📈 CHART TRADINGVIEW - XAUUSD - 5M - ALMA + LSMA</div><div style="height:380px"><div id="tv"></div><script src="https://s3.tradingview.com/tv.js"></script><script>new TradingView.widget({"width":"100%","height":380,"symbol":"OANDA:XAUUSD","interval":"5","timezone":"Asia/Jakarta","theme":"dark","style":"1","locale":"id","toolbar_bg":"#000","enable_publishing":false,"hide_top_toolbar":false,"save_image":false,"container_id":"tv","studies":[{"id":"STD;ALMA","inputs":{"length":9,"offset":0.85,"sigma":6}},{"id":"STD;LSMA","inputs":{"length":25}}]});</script></div></div>
 
-<!-- BAWAH = CHART REALTIME -->
-<div class="card"><h3 style="margin:0 0 4px">📊 BACA CHART REALTIME - BTC/USDT</h3><div style="font-size:11px;color:#aaa">Live dari Binance - Candle ijo/merah jalan tiap detik, garis biru = LSMA</div>
-<div class="tf"><button onclick="setTF('1m',this)">1m</button><button onclick="setTF('5m',this)" class="on">5m</button><button onclick="setTF('15m',this)">15m</button><button onclick="setTF('1h',this)">1h</button></div>
-<div id="chart"></div>
-<div class="leg" id="leg">Menunggu data... | LSMA = garis BIRU | Entry = garis HIJAU/MERAH | SL = garis MERAH PUTUS</div>
-<div style="display:flex;gap:8px;margin-top:8px"><button onclick="zoomIn()" style="background:#222;color:#fff">➕ ZOOM IN</button><button onclick="zoomOut()" style="background:#222;color:#fff">➖ ZOOM OUT</button></div>
-</div>
-
+<div class="card"><h3 style="margin:0 0 8px">🎯 PLAN - MUNCUL KALO BAR CONFIRM VALID</h3><div id="sesiBox">Loading...</div></div>
 <div class="card"><h3 style="margin:0 0 8px">📋 5 CANDLE TERAKHIR</h3><div id="hist" style="font-size:12px;line-height:1.8">-</div></div>
 <button onclick="location.reload()">🔄 REFRESH</button>
-
-<script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
 <script>
-let TF='5m', klines=[], ws=null, chart=null, candleSeries=null, lsmaSeries=null, entryLine=null, slLine=null, tpLine=null, zoom=100;
-function LSMA(d,p=25){let o=[];for(let j=p-1;j<d.length;j++){
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+let closes=[],lows=[],highs=[],klines=[];
+function setD(t){document.getElementById('debug').innerText=t;}
+// === DETEKSI SEMUA CANDLE ===
+function satu(c){let o=c[1],h=c[2],l=c[3],cl=c[4],b=Math.abs(cl-o),up=h-Math.max(o,cl),dn=Math.min(o,cl)-l,r=h-l||1,bp=b/r;if(bp<0.08)return{n:'DOJI ⚪',a:'NETRAL',k:1};if(up>=b*2.5&&up>=r*0.55&&bp<0.35)return{n:'SHOOTING STAR 🔴',a:'SELL',k:3};if(dn>=b*2.5&&dn>=r*0.55&&bp<0.35)return{n:cl>o?'HAMMER 🟢':'HAMMER / HANGING MAN 🔴',a:cl>o?'BUY':'SELL',k:3};if(bp>0.85)return{n:cl>o?'MARUBOZU IJO 🟢':'MARUBOZU MERAH 🔴',a:cl>o?'BUY':'SELL',k:2};return{n:cl>o?'IJO BIASA':'MERAH BIASA',a:cl>o?'BUY':'SELL',k:0}}
+function dua(p,c){let po=p[1],pc=p[4],co=c[1],cc=c[4];if(pc<po&&cc>co&&cc>=po&&co<=pc)return{n:'BULLISH ENGULFING 🟢',a:'BUY',k:4};if(pc>po&&cc<co&&cc<=po&&co>=pc)return{n:'BEARISH ENGULFING 🔴',a:'SELL',k:4};if(pc<po&&cc>co&&cc>(po+pc)/2&&cc<po)return{n:'PIERCING LINE 🟢',a:'BUY',k:3};if(pc>po&&cc<co&&cc<(po+pc)/2&&cc>po)return{n:'DARK CLOUD 🔴',a:'SELL',k:3};if(pc<po&&cc>co&&co>pc&&cc<po)return{n:'BULLISH HARAMI 🟢',a:'BUY',k:2};if(pc>po&&cc<co&&co<pc&&cc>po)return{n:'BEARISH HARAMI 🔴',a:'SELL',k:2};return null}
+function tiga(a,b,c){if(a[4]<a[1]&&Math.abs(b[4]-b[1])<Math.abs(a[4]-a[1])*0.3&&c[4]>c[1]&&c[4]>(a[1]+a[4])/2)return{n:'MORNING STAR ⭐🟢',a:'BUY',k:5};if(a[4]>a[1]&&Math.abs(b[4]-b[1])<Math.abs(a[4]-a[1])*0.3&&c[4]<c[1]&&c[4]<(a[1]+a[4])/2)return{n:'EVENING STAR ⭐🔴',a:'SELL',k:5};return null}
+
+async function getSpot(){try{let r=await fetch('https://api.gold-api.com/price/XAU');let d=await r.json();return d.price;}catch(e){return 0;}}
+async function ambilData(){
+  let spot=await getSpot();
+  setD('Coba 1: Binance XAUUSDT...');
+  try{let r=await fetch('https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=5m&limit=100');let d=await r.json();if(d&&d.length>30){klines=d.map(x=>[+x[0],+x[1],+x[2],+x[3],+x[4]]);if(spot>0){let off=klines[klines.length-1][4]-spot;klines=klines.map(k=>[k[0],k[1]-off,k[2]-off,k[3]-off,k[4]-off]);}setD('✅ TEMBUS via Binance XAUUSDT - ALMA + BAR CONFIRM ON');hitung();return;}}catch(e){}
+  setD('Coba 2: Binance PAXG...');
+  try{let r=await fetch('https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=5m&limit=100');let d=await r.json();if(d&&d.length>30){klines=d.map(x=>[+x[0],+x[1],+x[2],+x[3],+x[4]]);if(spot>0){let off=klines[klines.length-1][4]-spot;klines=klines.map(k=>[k[0],k[1]-off,k[2]-off,k[3]-off,k[4]-off]);}setD('✅ TEMBUS via Binance PAXG - ALMA + BAR CONFIRM ON');hitung();return;}}catch(e){}
+  setD('Coba 3: Yahoo XAUUSD...');
+  try{let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/XAUUSD=X?interval=5m&range=1d'));let d=await r.json();let res=d.chart.result[0];let q=res.indicators.quote[0];let ts=res.timestamp;klines=[];for(let i=0;i<ts.length;i++){if(q.close[i]) klines.push([ts[i]*1000,q.open[i],q.high[i],q.low[i],q.close[i]]);}if(klines.length>10){setD('✅ TEMBUS via Yahoo');hitung();return;}}catch(e){}
+  if(spot>0){document.getElementById('harga').innerText='$'+spot.toFixed(2);document.getElementById('alasan').innerText='Kline ke-block, harga live jalan. Baca manual dari chart bawah.';setD('✅ Harga Live via Gold-API');}
+  else{setD('❌ SEMUA KE-BLOCK - Coba VPN / WiFi');}
+}
+function ALMA(d,p=9,o=.85,s=6){let m=o*(p-1),w=[],sm=0;for(let i=0;i<p;i++){let v=Math.exp(-Math.pow(i-m,2)/(2*s*s));w.push(v);sm+=v}let out=[];for(let j=p-1;j<d.length;j++){let v=0;for(let i=0;i<p;i++)v+=d[j-i]*w[p-1-i];out.push(v/sm)}return out}
+function LSMA(d,p=25){let out=[];for(let j=p-1;j<d.length;j++){let n=d.slice(j-p+1,j+1),sx=0,sy=0,sxy=0,sxx=0;for(let i=0;i<p;i++){sx+=i;sy+=n[i];sxy+=i*n[i];sxx+=i*i}let sl=(p*sxy-sx*sy)/(p*sxx-sx*sx);out.push((sy-sl*sx)/p+sl*(p-1))}return out}
+
+function hitung(){
+  closes=klines.map(x=>x[4]);
+  let price=closes[closes.length-1];
+  let aArr=ALMA(closes),lArr=LSMA(closes);
+  let alma=aArr[aArr.length-1],lsma=lArr[lArr.length-1];
+  let closed=klines.slice(0,-1);
+  // History 5 candle
+  let hist='';closed.slice(-5).forEach(c=>{let s=satu(c);hist+=new Date(c[0]).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' - '+s.n+' - $'+c[4].toFixed(2)+'<br>';});document.getElementById('hist').innerHTML=hist;
+  document.getElementById('harga').innerText='$'+price.toFixed(2);document.getElementById('harga').style.color=alma>lsma?'#00e676':'#ff1744';
+  document.getElementById('up').innerText='$'+alma.toFixed(2);document.getElementById('low').innerText='$'+lsma.toFixed(2);
+  document.getElementById('posisi').innerText=alma>lsma?'ALMA DI ATAS':'ALMA DI BAWAH';
+
+  // === TRIGGER = Pola di candle ke-3 dari belakang, BAR = candle ke-2 ===
+  let ti=closed.length-3, bi=closed.length-2;
+  let trigC=closed[ti], barC=closed[bi];
+  let pola=tiga(closed[ti-2],closed[ti-1],trigC)||dua(closed[ti-1],trigC)||satu(trigC);
+
+  // SYARAT 1: ALMA harus searah pola
+  let almaSearah = pola && ((pola.a==='BUY' && alma>lsma) || (pola.a==='SELL' && alma<lsma));
+  // SYARAT 2: Harga harus dekat ALMA (mantul) max 1.5
+  let dekatAlma = Math.abs(price-alma)<=1.5;
+
+  if(!pola||pola.a==='NETRAL'||pola.k<2){
+    document.getElementById('pola').innerText='BELUM ADA POLA';document.getElementById('bar').innerText='-';document.getElementById('mantul').innerText='WAIT';
+    let b=document.getElementById('sinyalBig');b.innerText='⏳ WAIT - BELUM ADA POLA';b.style.background='#222';b.style.color='#fff';
+    document.getElementById('alasan').innerText='Tunggu Hammer / Shooting Star / Engulfing di dekat ALMA $'+alma.toFixed(2);
+    document.getElementById('sesiBox').innerHTML='Belum ada entry. Tunggu pola + Bar Confirm + ALMA searah.';
+    return;
+  }
+  document.getElementById('pola').innerText=pola.n;
+
+  // Kalo ALMA ga searah, jangan validin dulu
+  if(!almaSearah){
+    document.getElementById('bar').innerText='ALMA GA SEARAH';document.getElementById('mantul').innerText='ALMA GA SEARAH';
+    let b=document.getElementById('sinyalBig');b.innerText='⏳ '+pola.n+' - TUNGGU ALMA SEARAH';b.style.background='#222200';b.style.color='#ffd700';
+    document.getElementById('alasan').innerText=pola.n+' muncul tapi ALMA '+(alma>lsma?'di atas (BUY)':'di bawah (SELL)')+' - beda arah, jangan entry.';
+    document.getElementById('sesiBox').innerHTML='<b style="color:#ffd700">STATUS: '+pola.n+' - TUNGGU ALMA SEARAH</b><br>Pola: '+pola.a+' | ALMA $'+alma.toFixed(2)+' | LSMA $'+lsma.toFixed(2);
+    return;
+  }
+
+  // === CEK BAR CONFIRM ===
+  let valid=false, alasanBar='';
+  if(pola.a==='BUY'){
+    // BUY: Bar harus IJO + Close di atas High Trigger + Close di atas ALMA
+    valid=barC[4]>barC[1] && barC[4]>trigC[2] && barC[4]>alma;
+    alasanBar=valid?'Bar Confirm IJO close $'+barC[4].toFixed(2)+' di atas High '+pola.n+' $'+trigC[2].toFixed(2)+' + di atas ALMA $'+alma.toFixed(2):'Bar Confirm GAGAL - Bar harus IJO + Close di atas High Trigger $'+trigC[2].toFixed(2)+' + di atas ALMA $'+alma.toFixed(2)+'. Bar tadi '+(barC[4]>barC[1]?'IJO':'MERAH')+' $'+barC[4].toFixed(2);
+  } else {
+    // SELL: Bar harus MERAH + Close di bawah Low Trigger + Close di bawah ALMA
+    valid=barC[4]<barC[1] && barC[4]<trigC[3] && barC[4]<alma;
+    alasanBar=valid?'Bar Confirm MERAH close $'+barC[4].toFixed(2)+' di bawah Low '+pola.n+' $'+trigC[3].toFixed(2)+' + di bawah ALMA $'+alma.toFixed(2):'Bar Confirm GAGAL - Bar harus MERAH + Close di bawah Low Trigger $'+trigC[3].toFixed(2)+' + di bawah ALMA $'+alma.toFixed(2)+'. Bar tadi '+(barC[4]<barC[1]?'MERAH':'IJO')+' $'+barC[4].toFixed(2);
+  }
+  document.getElementById('bar').innerText=(barC[4]>barC[1]?'IJO 🟢':'MERAH 🔴')+' $'+barC[4].toFixed(2);
+
+  if(!valid){
+    document.getElementById('mantul').innerText=pola.n+' - KONFIRMASI';
+    let b=document.getElementById('sinyalBig');b.innerText='⏳ '+pola.n+' - KONFIRMASI';b.style.background='#222200';b.style.color='#ffd700';
+    document.getElementById('alasan').innerText='⚠️ '+pola.n+' TERDETEKSI + ALMA SEARAH ✅ | ❌ BAR CONFIRM BELUM VALID';
+    document.getElementById('sesiBox').innerHTML='<b style="color:#ffd700">STATUS: '+pola.n+' - KONFIRMASI</b><br>'+alasanBar+'<br><br><b>JANGAN ENTRY DULU!</b><br>Entry nanti kalo Bar Confirm valid.<br>SL nanti: '+(pola.a==='BUY'?'di bawah Low Trigger $'+trigC[3].toFixed(2):'di atas High Trigger $'+trigC[2].toFixed(2));
+    return;
+  }
+
+  // === SEMUA VALID: ALMA SEARAH + POLA + BAR CONFIRM ===
+  let s='',c='',bg='';
+  if(pola.a==='BUY'){s='🟢 BUY VALID - BAR CONFIRM DAPAT';c='#00e676';bg='#003300';}
+  else{s='🔴 SELL VALID - BAR CONFIRM DAPAT';c='#ff1744';bg='#330000';}
+  document.getElementById('mantul').innerText='✅ KONFIRMASI DAPAT';
+  let big=document.getElementById('sinyalBig');big.innerText=s;big.style.color=c;big.style.background=bg;
+  document.getElementById('alasan').innerText='✅ '+pola.n+' + ALMA SEARAH + '+alasanBar;
+  let sl=pola.a==='BUY'?(trigC[3]-1).toFixed(2):(trigC[2]+1).toFixed(2);
+  let tp=pola.a==='BUY'?(price+10).toFixed(2):(price-10).toFixed(2);
+  document.getElementById('sesiBox').innerHTML='<b style="color:'+c+'">'+s+'</b><br>ENTRY $'+price.toFixed(2)+' | ALMA $'+alma.toFixed(2)+' | LSMA $'+lsma.toFixed(2)+'<br><b>SL $'+sl+'</b> | <b>TP $'+tp+'</b><br>Alasan: '+pola.n+' + '+alasanBar;
+}
+setInterval(()=>{document.getElementById('jam').innerText=new Date().toLocaleTimeString('id-ID')+' WIB';},1000);
+ambilData();setInterval(ambilData,15000);
+</script></body></html>
